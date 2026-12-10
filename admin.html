@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Control · Integración Los Juárez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="admin">
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div><h1>Control de la integración</h1><p>Los Juárez · jueves 10, 7:00 p. m.</p></div>
+      <div class="money"><b id="hdrCash">S/ 0</b><span>recaudado</span></div>
+    </div>
+    <nav role="tablist">
+      <button role="tab" data-tab="bebidas" aria-selected="true">Bebidas</button>
+      <button role="tab" data-tab="comida" aria-selected="false">Comida</button>
+      <button role="tab" data-tab="pagos" aria-selected="false">Pagos</button>
+      <button role="tab" data-tab="resumen" aria-selected="false">Resumen</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="msg" class="state">Cargando…</div>
+  <section id="bebidas" hidden></section>
+  <section id="comida" hidden></section>
+  <section id="pagos" hidden></section>
+  <section id="resumen" hidden></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

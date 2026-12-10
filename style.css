@@ -1,0 +1,95 @@
+/* VOICE work tool for the night, used on phones at the bar
+   IDEA a bar comanda: each person is a ticket line, each drink a chip marked Por pedir or Pedido
+   PICTURE the live list itself; food is a short menu of plates with counters
+   COLOUR white ground, RIMAC red #F7052D lead, ink #03050F, neutral lilac-grey surfaces, violet and sky for option B and C
+   TYPE Figtree 800 for titles and figures, Figtree for text (closest web match to BR Sonoma)
+   LAYOUT red header with four tabs, one column list, max 760px, same on phone and laptop */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#03050F,#f3f4fb);--mut:light-dark(#5E6488,#a3a8c8);--sub:light-dark(#F8F9FF,#151a2e);--line:light-dark(#E1E5FC,#2a3050);--red:#F7052D;--red10:light-dark(#FEE6EA,#3a0a14);--vio:light-dark(#AD0AD1,#e27bff);--vio10:light-dark(#FAE3FF,#2e0d38);--sky:light-dark(#002D96,#8fc2ff);--sky10:light-dark(#C2EDFF,#0b2a44);--ok:light-dark(#0F7B4E,#5fd39b);--ok10:light-dark(#DDF7EA,#0d2a1e);--warn:light-dark(#B54700,#ffb27a);--warn10:light-dark(#FFEFE5,#3a1d0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--red);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:14px}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.top p{margin:4px 0 0;font-weight:600;opacity:.95}
+.money{text-align:right;white-space:nowrap}
+.money b{display:block;font-size:24px;font-weight:800;line-height:1}
+.money span{font-size:13px;opacity:.9}
+nav{display:flex;gap:2px}
+nav button{flex:1;border:0;background:transparent;color:#fff;padding:12px 4px 14px;font-weight:700;border-bottom:3px solid transparent;cursor:pointer;opacity:.85;font-size:15px}
+nav button[aria-selected=true]{border-color:#fff;opacity:1}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding-block:14px 6px}
+.bar input{flex:1 1 180px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--sub);font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:14px;font-weight:800;color:var(--mut);margin:22px 0 8px;display:flex;justify-content:space-between;gap:8px}
+.card{border:1px solid var(--line);background:var(--sub);border-radius:18px;padding:12px 14px;margin-bottom:8px}
+.card.off{opacity:.55}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm{font-weight:800;font-size:17px;margin-right:auto}
+.tag{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.tA{background:var(--red10);color:var(--red)}.tB{background:var(--vio10);color:var(--vio)}.tC{background:var(--sky10);color:var(--sky)}
+.paid{background:var(--ok10);color:var(--ok)}.pend{background:var(--warn10);color:var(--warn)}
+.optsel{border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:13px;font-weight:700;background:var(--bg)}
+.slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.slot{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.slot select{border:0;background:transparent;padding:8px 4px 8px 10px;font-size:14px;font-weight:600;max-width:160px}
+.slot button{border:0;border-left:1.5px solid var(--line);padding:8px 10px;font-size:13px;font-weight:800;cursor:pointer;background:transparent;white-space:nowrap;min-width:92px}
+.slot.done{border-color:var(--ok)}.slot.done button{background:var(--ok);color:#fff;border-color:var(--ok)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.seg{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.seg span.l{white-space:nowrap}
+.seg .opts{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg .opts button{border:0;padding:7px 10px;font-size:13px;font-weight:800;cursor:pointer;background:transparent;color:var(--mut)}
+.seg .opts button+button{border-left:1px solid var(--line)}
+.seg .opts button.on.g{background:var(--ok);color:#fff}
+.seg .opts button.on.w{background:var(--warn10);color:var(--warn)}
+.seg .opts button.on.k{background:var(--ink);color:var(--bg)}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.amt{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.fig{background:var(--sub);border:1px solid var(--line);border-radius:18px;padding:14px}
+.fig span{font-size:13px;color:var(--mut);font-weight:700}
+.fig b{display:block;font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.1;margin-top:4px;white-space:nowrap}
+.fig.red b{color:var(--red)}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--red);border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.state{padding:40px 0;text-align:center;color:var(--mut)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.add input,.add select{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--sub);font-size:16px}
+.add input{flex:1 1 160px}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;background:var(--red);color:#fff}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.dish .pr{font-size:14px;color:var(--mut)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:22px;font-weight:800;cursor:pointer}
+.step b{min-width:64px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:flex;gap:4px;grid-column:1/-1}
+.dots i{height:8px;flex:1;border-radius:99px;background:var(--line)}
+.dots i.on{background:var(--ok)}
+.pick{display:grid;gap:6px;margin-top:12px}
+.pick button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--sub);border-radius:14px;padding:12px 14px;font-weight:700;cursor:pointer}
+.me{border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px;background:var(--sub)}
+.me .big{font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.count{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.count b{font-size:44px;font-weight:800;color:var(--red);line-height:1}
+.mine{display:grid;gap:8px;margin-top:14px}
+.mine .slot{justify-content:space-between}
+.mine .slot select{max-width:none;flex:1;font-size:16px;padding:12px}
+.mine .lock{padding:12px;font-weight:700;flex:1}
+.mine .st{display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:800;white-space:nowrap;border-left:1.5px solid var(--line)}
+.mine .slot.done .st{background:var(--ok);color:#fff;border-color:var(--ok)}
+.optbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.optbtns button{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 8px;font-weight:800;cursor:pointer;text-align:left}
+.optbtns span{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.linkb{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+body.yo nav,body.yo .money{display:none}
+@media(max-width:520px){.figs{grid-template-columns:1fr 1fr}.figs .fig:first-child{grid-column:1/-1}.slot select{max-width:128px}nav button{font-size:14px}}
